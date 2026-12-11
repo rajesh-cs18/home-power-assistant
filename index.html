@@ -58,11 +58,7 @@
     <section id="result" aria-live="polite" aria-atomic="true">
       <h2 id="mode">Power source</h2>
       <p id="detail">Select the current conditions to see the result.</p>
-      <dl id="settings" hidden>
-        <div><dt><span aria-hidden="true" class="photo-key">1</span> <span data-text="upper">Upper changeover</span></dt><dd id="upper" dir="auto"></dd></div>
-        <div><dt><span aria-hidden="true" class="photo-key">2</span> <span data-text="lower">Lower changeover</span></dt><dd id="lower" dir="auto"></dd></div>
-        <div><dt><span aria-hidden="true" class="photo-key">3</span> <span data-text="cord">UPS charging socket</span></dt><dd id="cord" dir="auto"></dd></div>
-      </dl>
+      <div id="result-diagram" hidden></div>
       <a class="photo-link" href="#setup" data-text="findControls">Find the controls in your setup photo</a>
     </section>
     <section id="setup" aria-labelledby="setup-title">
@@ -127,14 +123,11 @@
       <p data-text="offlineHelp">Open the home screen app once while online. Wait for Ready for offline use, then reopen it in airplane mode to check it works.</p>
     </details>
     <template id="config-template">
-      <article class="config-card">
-        <h4></h4>
-        <ol class="config-controls">
-          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#socket-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
-        </ol>
-      </article>
+      <ol class="config-controls">
+        <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#socket-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+      </ol>
     </template>
   </main>
 </body>

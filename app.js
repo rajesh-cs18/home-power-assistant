@@ -3,7 +3,7 @@ import { languages } from './languages.js';
 
 const form = document.querySelector('#power');
 const offlineStatus = document.querySelector('#offline');
-const settings = document.querySelector('#settings');
+const resultDiagram = document.querySelector('#result-diagram');
 const languageSelect = document.querySelector('#language');
 const languageKey = 'home-power-assistant.language';
 const translatedElements = document.querySelectorAll('[data-text]');
@@ -20,14 +20,22 @@ function positionLabel(position, copy) {
   return position === 'unchanged' ? copy.unchanged : position;
 }
 
+function buildDiagram(positions, copy) {
+  const diagram = configTemplate.content.querySelector('.config-controls').cloneNode(true);
+  diagram.querySelectorAll('li').forEach((control, index) => {
+    control.querySelector('.config-label').textContent = copy[controls[index]];
+    control.querySelector('strong').textContent = positionLabel(positions[index], copy);
+  });
+  return diagram;
+}
+
 function updateDiagrams(copy) {
   const cards = Object.entries(powerSettings).map(([mode, positions]) => {
-    const card = configTemplate.content.cloneNode(true);
-    card.querySelector('h4').textContent = copy[mode];
-    card.querySelectorAll('li').forEach((control, index) => {
-      control.querySelector('.config-label').textContent = copy[controls[index]];
-      control.querySelector('strong').textContent = positionLabel(positions[index], copy);
-    });
+    const card = document.createElement('article');
+    card.className = 'config-card';
+    const heading = document.createElement('h4');
+    heading.textContent = copy[mode];
+    card.append(heading, buildDiagram(positions, copy));
     return card;
   });
   configDiagrams.replaceChildren(...cards);
@@ -38,11 +46,11 @@ function updateResult() {
   const copy = languages[language];
   document.querySelector('#mode').textContent = copy[mode];
   document.querySelector('#detail').textContent = copy[mode + 'Detail'];
-  settings.hidden = !positions;
+  resultDiagram.hidden = !positions;
   if (positions) {
-    controls.forEach((id, index) => {
-      document.getElementById(id).textContent = positionLabel(positions[index], copy);
-    });
+    resultDiagram.replaceChildren(buildDiagram(positions, copy));
+  } else {
+    resultDiagram.replaceChildren();
   }
 }
 
