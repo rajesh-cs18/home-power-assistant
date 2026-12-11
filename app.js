@@ -2,6 +2,13 @@ import { choosePower, powerSettings } from './decision.js';
 import { languages } from './languages.js';
 
 const form = document.querySelector('#power');
+const questions = [...form.querySelectorAll('[data-question]')];
+const previousQuestion = document.querySelector('#previous-question');
+const editAnswer = document.querySelector('#edit-answer');
+const solarSequence = document.querySelector('#solar-sequence');
+const resultHeading = document.querySelector('#mode');
+const answers = {};
+let step = 0;
 const navLinks = document.querySelectorAll('.bottom-nav a');
 const offlineStatus = document.querySelector('#offline');
 const resultBanner = document.querySelector('#result-banner');
@@ -66,15 +73,21 @@ function updateDiagrams(copy) {
     const heading = document.createElement('h4');
     heading.textContent = copy[mode];
     card.append(heading, buildDiagram(positions, copy));
+    if (mode === 'solar') {
+      const condition = document.createElement('p');
+      condition.textContent = copy.solarDetail;
+      card.append(condition);
+    }
     return card;
   });
   configDiagrams.replaceChildren(...cards);
 }
 
 function updateResult() {
-  const [mode, positions] = choosePower(Object.fromEntries(new FormData(form)));
+  const [mode, positions] = choosePower(answers);
   const copy = languages[language];
-  document.querySelector('#mode').textContent = copy[mode];
+  resultHeading.textContent = copy[mode];
+  solarSequence.hidden = mode !== 'solar';
   document.querySelector('#detail').textContent = copy[mode + 'Detail'];
   resultBanner.dataset.mode = mode;
   resultIcon.toggleAttribute('hidden', !positions);
@@ -135,10 +148,45 @@ languageSelect.addEventListener('change', () => {
   }
 });
 
-form.addEventListener('change', updateResult);
-form.addEventListener('reset', () => setTimeout(updateResult, 0));
+function renderWizard(focus = false) {
+  const [mode] = choosePower(answers);
+  const complete = mode !== 'pending';
+  questions.forEach((question, index) => {
+    question.hidden = complete || index !== step;
+  });
+  previousQuestion.hidden = complete || step === 0;
+  editAnswer.hidden = !complete;
+  updateResult();
+  if (focus) {
+    const destination = complete ? resultHeading : questions[step].querySelector('legend');
+    destination.focus({ preventScroll: true });
+    destination.scrollIntoView({ block: 'start' });
+  }
+}
+
+function goBack() {
+  if (choosePower(answers)[0] === 'pending') step -= 1;
+  delete answers[questions[step].dataset.question];
+  renderWizard(true);
+}
+
+form.addEventListener('click', event => {
+  const button = event.target.closest('[data-answer]');
+  if (!button || button.closest('fieldset').hidden) return;
+  answers[questions[step].dataset.question] = button.dataset.answer;
+  if (choosePower(answers)[0] === 'pending') step += 1;
+  renderWizard(true);
+});
+previousQuestion.addEventListener('click', goBack);
+editAnswer.addEventListener('click', goBack);
+form.addEventListener('reset', event => {
+  event.preventDefault();
+  for (const question of questions) delete answers[question.dataset.question];
+  step = 0;
+  renderWizard(true);
+});
 form.addEventListener('submit', event => event.preventDefault());
-window.addEventListener('pageshow', updateResult);
+renderWizard();
 
 function markNavigation() {
   const section = {

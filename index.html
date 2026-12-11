@@ -35,39 +35,41 @@
     <form id="power" aria-labelledby="check-title">
       <h2 id="check-title" data-text="checkTitle">Check power availability</h2>
       <p data-text="checkHelp">Choose Unsure if you can’t confirm a source.</p>
-      <fieldset><legend><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#solar-icon"/></svg><span data-text="solar">STS PV</span></span><span data-text="solarQuestion">Can STS PV power the house?</span></legend>
-        <p data-text="solarHelp">Check whether STS PV is supplying enough power for the current load.</p>
+      <fieldset data-question="solar"><legend tabindex="-1"><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#solar-icon"/></svg><span data-text="solar">STS PV</span></span><span data-text="solarQuestion">Is there enough solar power for the house and UPS charging?</span></legend>
+        <p data-text="solarHelp">Check that STS PV can cover both the current household load and UPS charging.</p>
         <div class="choices">
-          <label><input type="radio" name="solar" value="yes" required> <span data-text="yes">Yes</span></label>
-          <label><input type="radio" name="solar" value="no"> <span data-text="no">No</span></label>
-          <label><input type="radio" name="solar" value="unknown"> <span data-text="unknown">Unsure</span></label>
+          <button type="button" data-answer="yes" data-text="yes">Yes</button>
+          <button type="button" data-answer="no" data-text="no">No</button>
+          <button type="button" data-answer="unknown" data-text="unknown">Unsure</button>
         </div>
       </fieldset>
-      <fieldset><legend><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#battery-icon"/></svg><span data-text="battery">UPS battery</span></span><span data-text="batteryQuestion">Can the UPS battery supply power?</span></legend>
+      <fieldset data-question="battery" hidden><legend tabindex="-1"><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#battery-icon"/></svg><span data-text="battery">UPS battery</span></span><span data-text="batteryQuestion">Can the UPS battery supply power?</span></legend>
         <p data-text="batteryHelp">Choose No if the battery is depleted or the UPS has shut down.</p>
         <div class="choices">
-          <label><input type="radio" name="battery" value="yes" required> <span data-text="yes">Yes</span></label>
-          <label><input type="radio" name="battery" value="no"> <span data-text="no">No</span></label>
-          <label><input type="radio" name="battery" value="unknown"> <span data-text="unknown">Unsure</span></label>
+          <button type="button" data-answer="yes" data-text="yes">Yes</button>
+          <button type="button" data-answer="no" data-text="no">No</button>
+          <button type="button" data-answer="unknown" data-text="unknown">Unsure</button>
         </div>
       </fieldset>
-      <fieldset><legend><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#grid-icon"/></svg><span data-text="grid">WAPDA grid</span></span><span data-text="gridQuestion">Is WAPDA electricity available?</span></legend>
+      <fieldset data-question="grid" hidden><legend tabindex="-1"><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#grid-icon"/></svg><span data-text="grid">WAPDA grid</span></span><span data-text="gridQuestion">Is WAPDA electricity available?</span></legend>
         <div class="choices">
-          <label><input type="radio" name="grid" value="yes" required> <span data-text="yes">Yes</span></label>
-          <label><input type="radio" name="grid" value="no"> <span data-text="no">No</span></label>
-          <label><input type="radio" name="grid" value="unknown"> <span data-text="unknown">Unsure</span></label>
+          <button type="button" data-answer="yes" data-text="yes">Yes</button>
+          <button type="button" data-answer="no" data-text="no">No</button>
+          <button type="button" data-answer="unknown" data-text="unknown">Unsure</button>
         </div>
       </fieldset>
-      <a class="primary-button" href="#result" data-text="seeResult">See recommendation</a>
+      <button type="button" id="previous-question" data-text="back" hidden>Back</button>
       <button type="reset" data-text="reset">Clear answers</button>
     </form>
     <section id="result" aria-live="polite" aria-atomic="true">
       <div class="result-banner" id="result-banner">
         <svg class="pictogram" id="result-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" hidden><use href="#solar-icon"/></svg>
-        <h2 id="mode">Power source</h2>
+        <h2 id="mode" tabindex="-1">Power source</h2>
         <p id="detail">Select the current conditions to see the result.</p>
       </div>
       <p class="note" id="settings-safety" data-text="safety" hidden>Before using these settings, have your electrician verify the switch labels, charging socket and safe switching sequence for your home.</p>
+      <p id="solar-sequence" data-text="solarSequence" hidden>Set the upper changeover to PV, set the lower changeover to LIGHT, then turn charging ON only after confirming the socket is powered by PV and solar can handle the combined load.</p>
+      <button type="button" id="edit-answer" data-text="back" hidden>Back</button>
       <p id="marker-tip" data-text="markerTip" hidden>Tap a number to find that control in the photo.</p>
       <div id="result-diagram" hidden></div>
       <a class="photo-link" href="#setup" data-text="findControls">Find the controls in your setup photo</a>

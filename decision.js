@@ -1,5 +1,5 @@
 export const powerSettings = {
-  solar: ['PV', 'LIGHT', 'OFF'],
+  solar: ['PV', 'LIGHT', 'ON'],
   battery: ['unchanged', 'UPS', 'OFF'],
   grid: ['GRID', 'LIGHT', 'ON'],
 };
