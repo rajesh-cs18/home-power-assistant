@@ -1,3 +1,9 @@
+export const powerSettings = {
+  solar: ['PV', 'LIGHT', 'OFF'],
+  battery: ['unchanged', 'UPS', 'OFF'],
+  grid: ['GRID', 'LIGHT', 'ON'],
+};
+
 export function choosePower({ solar, battery, grid }) {
   const available = [solar, battery, grid];
   const firstAvailable = available.indexOf('yes');
@@ -10,11 +16,11 @@ export function choosePower({ solar, battery, grid }) {
   }
   switch (firstAvailable) {
     case 0:
-      return ['solar', ['PV', 'LIGHT', 'OFF']];
+      return ['solar', powerSettings.solar];
     case 1:
-      return ['battery', ['unchanged', 'UPS', 'OFF']];
+      return ['battery', powerSettings.battery];
     case 2:
-      return ['grid', ['GRID', 'LIGHT', 'ON']];
+      return ['grid', powerSettings.grid];
     default:
       return ['unavailable'];
   }

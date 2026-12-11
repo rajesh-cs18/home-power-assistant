@@ -1,4 +1,4 @@
-import { choosePower } from './decision.js';
+import { choosePower, powerSettings } from './decision.js';
 import { languages } from './languages.js';
 
 const form = document.querySelector('#power');
@@ -7,10 +7,31 @@ const settings = document.querySelector('#settings');
 const languageSelect = document.querySelector('#language');
 const languageKey = 'home-power-assistant.language';
 const translatedElements = document.querySelectorAll('[data-text]');
+const controls = ['upper', 'lower', 'cord'];
+const configDiagrams = document.querySelector('#config-diagrams');
+const configTemplate = document.querySelector('#config-template');
 const translatedImages = document.querySelectorAll('img[data-alt]');
 
 let language = 'en';
 let offlineState = 'preparing';
+
+function positionLabel(position, copy) {
+  // Match the physical labels on the changeovers and charging socket.
+  return position === 'unchanged' ? copy.unchanged : position;
+}
+
+function updateDiagrams(copy) {
+  const cards = Object.entries(powerSettings).map(([mode, positions]) => {
+    const card = configTemplate.content.cloneNode(true);
+    card.querySelector('h4').textContent = copy[mode];
+    card.querySelectorAll('li').forEach((control, index) => {
+      control.querySelector('.config-label').textContent = copy[controls[index]];
+      control.querySelector('strong').textContent = positionLabel(positions[index], copy);
+    });
+    return card;
+  });
+  configDiagrams.replaceChildren(...cards);
+}
 
 function updateResult() {
   const [mode, positions] = choosePower(Object.fromEntries(new FormData(form)));
@@ -19,10 +40,8 @@ function updateResult() {
   document.querySelector('#detail').textContent = copy[mode + 'Detail'];
   settings.hidden = !positions;
   if (positions) {
-    ['upper', 'lower', 'cord'].forEach((id, index) => {
-      const position = positions[index];
-      // Match the physical labels on the changeovers and charging socket.
-      document.getElementById(id).textContent = position === 'unchanged' ? copy.unchanged : position;
+    controls.forEach((id, index) => {
+      document.getElementById(id).textContent = positionLabel(positions[index], copy);
     });
   }
 }
@@ -45,6 +64,7 @@ function setLanguage(value) {
     image.alt = copy[image.dataset.alt];
   }
   updateOfflineStatus();
+  updateDiagrams(copy);
   updateResult();
 }
 

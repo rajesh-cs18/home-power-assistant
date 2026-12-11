@@ -53,3 +53,14 @@ dd { text-align: end; }
 .photo-legend { margin: .8rem 0 0; padding-inline-start: 1.6rem; }
 .photo-legend li + li { margin-top: .55rem; }
 .photo-legend li::marker { color: #12392f; font-weight: 800; }
+
+.configurations { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid #ccdcd2; }
+.configurations h3, .config-card h4 { margin: 0; }
+.diagram-symbols { position: absolute; }
+.config-card { margin-top: .8rem; padding: .7rem; border: 1px solid #ccdcd2; border-radius: .65rem; background: #f3f8f5; }
+.config-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; list-style-position: inside; margin: .55rem 0 0; padding: 0; }
+.config-controls li { padding: .35rem .25rem; border-radius: .45rem; background: #fff; text-align: center; overflow-wrap: anywhere; }
+.config-controls li::marker { color: #176247; font-weight: 800; }
+.config-controls svg { display: block; width: 2rem; height: 2rem; margin: 0 auto .25rem; fill: none; stroke: #176247; stroke-width: 2.5; stroke-linecap: round; }
+.config-label { display: block; font-size: .875rem; }
+.config-controls strong { display: block; }

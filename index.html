@@ -102,6 +102,22 @@
           </ol>
         </figcaption>
       </figure>
+      <div class="configurations" aria-labelledby="config-title">
+        <h3 id="config-title" data-text="configTitle">Compare the three settings</h3>
+        <p data-text="configHelp">Match each number to the photo. Use the printed labels on your equipment to identify each setting.</p>
+        <svg class="diagram-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+          <symbol id="changeover-icon" viewBox="0 0 48 48">
+            <rect x="5" y="7" width="38" height="34" rx="6"/>
+            <circle cx="24" cy="24" r="10"/>
+            <circle cx="24" cy="24" r="2"/>
+          </symbol>
+          <symbol id="socket-icon" viewBox="0 0 48 48">
+            <rect x="5" y="7" width="38" height="34" rx="6"/>
+            <path d="M19 19v5m10-5v5m-5 7v1"/>
+          </symbol>
+        </svg>
+        <div id="config-diagrams"></div>
+      </div>
     </section>
     <p class="note" data-text="safety">Before using these settings, have your electrician verify the switch labels, charging socket and safe switching sequence for your home.</p>
     <details>
@@ -110,6 +126,16 @@
       <p data-text="iphone">iPhone: In Safari, use Share, then Add to Home Screen. Enable Open as Web App if offered.</p>
       <p data-text="offlineHelp">Open the home screen app once while online. Wait for Ready for offline use, then reopen it in airplane mode to check it works.</p>
     </details>
+    <template id="config-template">
+      <article class="config-card">
+        <h4></h4>
+        <ol class="config-controls">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#socket-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+        </ol>
+      </article>
+    </template>
   </main>
 </body>
 </html>
