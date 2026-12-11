@@ -2,7 +2,11 @@ import { choosePower, powerSettings } from './decision.js';
 import { languages } from './languages.js';
 
 const form = document.querySelector('#power');
+const navLinks = document.querySelectorAll('.bottom-nav a');
 const offlineStatus = document.querySelector('#offline');
+const resultBanner = document.querySelector('#result-banner');
+const resultIcon = document.querySelector('#result-icon');
+const settingsSafety = document.querySelector('#settings-safety');
 const resultDiagram = document.querySelector('#result-diagram');
 const markerTip = document.querySelector('#marker-tip');
 const setupImage = document.querySelector('.setup-image');
@@ -72,6 +76,12 @@ function updateResult() {
   const copy = languages[language];
   document.querySelector('#mode').textContent = copy[mode];
   document.querySelector('#detail').textContent = copy[mode + 'Detail'];
+  resultBanner.dataset.mode = mode;
+  resultIcon.toggleAttribute('hidden', !positions);
+  if (positions) {
+    resultIcon.querySelector('use').setAttribute('href', `#${mode}-icon`);
+  }
+  settingsSafety.hidden = !positions;
   resultDiagram.hidden = !positions;
   markerTip.hidden = !positions;
   if (positions) {
@@ -129,6 +139,22 @@ form.addEventListener('change', updateResult);
 form.addEventListener('reset', () => setTimeout(updateResult, 0));
 form.addEventListener('submit', event => event.preventDefault());
 window.addEventListener('pageshow', updateResult);
+
+function markNavigation() {
+  const section = {
+    '#result': '#power',
+    '#config-title': '#setup',
+  }[location.hash] ?? (location.hash || '#overview');
+  for (const link of navLinks) {
+    if (link.hash === section) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+}
+window.addEventListener('hashchange', markNavigation);
+markNavigation();
 
 async function prepareOffline() {
   try {

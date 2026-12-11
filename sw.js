@@ -1,5 +1,5 @@
 const cachePrefix = `home-power-assistant:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v6`;
+const cacheName = `${cachePrefix}v7`;
 const home = new URL('./', self.registration.scope).href;
 const assets = [
   './', './index.html', './style.css', './app.js', './decision.js',

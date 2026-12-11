@@ -13,24 +13,29 @@
 </head>
 <body>
   <main>
-    <header>
+    <header id="overview">
       <div class="header-tools">
         <img src="./icon-192.png" width="48" height="48" alt="">
-        <div class="language-control">
-          <label for="language" data-text="language">Language</label>
-          <select id="language">
-            <option value="en" lang="en">English</option>
-            <option value="ur" lang="ur">اردو</option>
-            <option value="sd" lang="sd">سنڌي</option>
-          </select>
-        </div>
+        <strong data-text="title">Home Power Assistant</strong>
+        <a class="language-shortcut" href="#preferences" data-text="language">Language</a>
       </div>
+      <div class="hero">
+        <h1 data-text="heroTitle">Which power source can I use?</h1>
+        <p data-text="intro">Check which power source your home can use right now.</p>
+        <a class="primary-button" href="#power" data-text="startCheck">Start power check</a>
+      </div>
+      <h2 data-text="priorityTitle">How sources are prioritized</h2>
+      <ol class="source-priority">
+        <li><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#solar-icon"/></svg><strong data-text="solar">STS PV</strong></li>
+        <li><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#battery-icon"/></svg><strong data-text="battery">UPS battery</strong></li>
+        <li><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#grid-icon"/></svg><strong data-text="grid">WAPDA grid</strong></li>
+      </ol>
       <p id="offline" role="status">Preparing offline access…</p>
-      <h1 data-text="title">Home Power Assistant</h1>
-      <p data-text="intro">Check which power source your home can use right now.</p>
     </header>
-    <form id="power">
-      <fieldset><legend data-text="solarQuestion">Can STS PV power the house?</legend>
+    <form id="power" aria-labelledby="check-title">
+      <h2 id="check-title" data-text="checkTitle">Check power availability</h2>
+      <p data-text="checkHelp">Choose Unsure if you can’t confirm a source.</p>
+      <fieldset><legend><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#solar-icon"/></svg><span data-text="solar">STS PV</span></span><span data-text="solarQuestion">Can STS PV power the house?</span></legend>
         <p data-text="solarHelp">Check whether STS PV is supplying enough power for the current load.</p>
         <div class="choices">
           <label><input type="radio" name="solar" value="yes" required> <span data-text="yes">Yes</span></label>
@@ -38,7 +43,7 @@
           <label><input type="radio" name="solar" value="unknown"> <span data-text="unknown">Unsure</span></label>
         </div>
       </fieldset>
-      <fieldset><legend data-text="batteryQuestion">Can the UPS battery supply power?</legend>
+      <fieldset><legend><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#battery-icon"/></svg><span data-text="battery">UPS battery</span></span><span data-text="batteryQuestion">Can the UPS battery supply power?</span></legend>
         <p data-text="batteryHelp">Choose No if the battery is depleted or the UPS has shut down.</p>
         <div class="choices">
           <label><input type="radio" name="battery" value="yes" required> <span data-text="yes">Yes</span></label>
@@ -46,18 +51,23 @@
           <label><input type="radio" name="battery" value="unknown"> <span data-text="unknown">Unsure</span></label>
         </div>
       </fieldset>
-      <fieldset><legend data-text="gridQuestion">Is WAPDA electricity available?</legend>
+      <fieldset><legend><span class="question-source"><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#grid-icon"/></svg><span data-text="grid">WAPDA grid</span></span><span data-text="gridQuestion">Is WAPDA electricity available?</span></legend>
         <div class="choices">
           <label><input type="radio" name="grid" value="yes" required> <span data-text="yes">Yes</span></label>
           <label><input type="radio" name="grid" value="no"> <span data-text="no">No</span></label>
           <label><input type="radio" name="grid" value="unknown"> <span data-text="unknown">Unsure</span></label>
         </div>
       </fieldset>
+      <a class="primary-button" href="#result" data-text="seeResult">See recommendation</a>
       <button type="reset" data-text="reset">Clear answers</button>
     </form>
     <section id="result" aria-live="polite" aria-atomic="true">
-      <h2 id="mode">Power source</h2>
-      <p id="detail">Select the current conditions to see the result.</p>
+      <div class="result-banner" id="result-banner">
+        <svg class="pictogram" id="result-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false" hidden><use href="#solar-icon"/></svg>
+        <h2 id="mode">Power source</h2>
+        <p id="detail">Select the current conditions to see the result.</p>
+      </div>
+      <p class="note" id="settings-safety" data-text="safety" hidden>Before using these settings, have your electrician verify the switch labels, charging socket and safe switching sequence for your home.</p>
       <p id="marker-tip" data-text="markerTip" hidden>Tap a number to find that control in the photo.</p>
       <div id="result-diagram" hidden></div>
       <a class="photo-link" href="#setup" data-text="findControls">Find the controls in your setup photo</a>
@@ -92,40 +102,83 @@
         </div>
         <figcaption>
           <ol class="photo-legend">
-            <li><strong data-text="upper">Upper changeover</strong><br><span data-text="upperLocation">Black knob between the green Inverex and white STS units.</span></li>
-            <li><strong data-text="lower">Lower changeover</strong><br><span data-text="lowerLocation">Black knob below the green Inverex, on the box marked LIGHT and UPS.</span></li>
-            <li><strong data-text="cord">UPS charging socket</strong><br><span data-text="cordLocation">Wall socket to the left of the lower changeover, with the black UPS plug in the photo.</span></li>
+            <li><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#upper-icon"/></svg><div><strong data-text="upper">Upper changeover</strong><br><span data-text="upperLocation">Black knob between the green Inverex and white STS units.</span></div></li>
+            <li><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#lower-icon"/></svg><div><strong data-text="lower">Lower changeover</strong><br><span data-text="lowerLocation">Black knob below the green Inverex, on the box marked LIGHT and UPS.</span></div></li>
+            <li><svg class="pictogram" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#socket-icon"/></svg><div><strong data-text="cord">UPS charging socket</strong><br><span data-text="cordLocation">Wall socket to the left of the lower changeover, with the black UPS plug in the photo.</span></div></li>
           </ol>
         </figcaption>
       </figure>
       <div class="configurations" aria-labelledby="config-title">
         <h3 id="config-title" data-text="configTitle">Compare the three settings</h3>
         <p data-text="configHelp">Match each number to the photo. Use the printed labels on your equipment to identify each setting.</p>
-        <svg class="diagram-symbols" width="0" height="0" aria-hidden="true" focusable="false">
-          <symbol id="changeover-icon" viewBox="0 0 48 48">
-            <rect x="5" y="7" width="38" height="34" rx="6"/>
-            <circle cx="24" cy="24" r="10"/>
-            <circle cx="24" cy="24" r="2"/>
-          </symbol>
-          <symbol id="socket-icon" viewBox="0 0 48 48">
-            <rect x="5" y="7" width="38" height="34" rx="6"/>
-            <path d="M19 19v5m10-5v5m-5 7v1"/>
-          </symbol>
-        </svg>
         <div id="config-diagrams"></div>
       </div>
     </section>
-    <p class="note" data-text="safety">Before using these settings, have your electrician verify the switch labels, charging socket and safe switching sequence for your home.</p>
-    <details>
-      <summary data-text="install">Install on a phone</summary>
-      <p data-text="android">Android: In Chrome, open the menu and choose Add to Home screen or Install app.</p>
-      <p data-text="iphone">iPhone: In Safari, use Share, then Add to Home Screen. Enable Open as Web App if offered.</p>
-      <p data-text="offlineHelp">Open the home screen app once while online. Wait for Ready for offline use, then reopen it in airplane mode to check it works.</p>
-    </details>
+    <section id="preferences" aria-labelledby="preferences-title">
+      <h2 id="preferences-title" data-text="preferences">Language and offline</h2>
+        <div class="language-control">
+          <label for="language" data-text="language">Language</label>
+          <select id="language">
+            <option value="en" lang="en">English</option>
+            <option value="ur" lang="ur">اردو</option>
+            <option value="sd" lang="sd">سنڌي</option>
+          </select>
+        </div>
+      <details open>
+        <summary data-text="install">Install on a phone</summary>
+        <p data-text="android">Android: In Chrome, open the menu and choose Add to Home screen or Install app.</p>
+        <p data-text="iphone">iPhone: In Safari, use Share, then Add to Home Screen. Enable Open as Web App if offered.</p>
+        <p data-text="offlineHelp">Open the home screen app once while online. Wait for Ready for offline use, then reopen it in airplane mode to check it works.</p>
+      </details>
+    </section>
+    <nav class="bottom-nav">
+      <a href="#overview"><svg class="nav-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#home-icon"/></svg><span data-text="navOverview">Overview</span></a>
+      <a href="#power"><svg class="nav-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#check-icon"/></svg><span data-text="navCheck">Check</span></a>
+      <a href="#setup"><svg class="nav-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#photo-icon"/></svg><span data-text="navSetup">Setup</span></a>
+      <a href="#preferences"><svg class="nav-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#settings-icon"/></svg><span data-text="navSettings">Settings</span></a>
+    </nav>
+    <svg class="diagram-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="solar-icon" viewBox="0 0 48 48">
+        <rect class="icon-tint" x="5" y="18" width="32" height="19" rx="2"/>
+        <path d="M16 18v19m10-19v19M5 24h32M5 30h32m-16 7v6m-8 0h16"/>
+        <circle cx="36" cy="9" r="3"/>
+        <path d="M36 3v1m0 10v1m-6-6h1m10 0h1m-10-4 1 1m6 6 1 1m0-8-1 1m-6 6-1 1"/>
+      </symbol>
+      <symbol id="battery-icon" viewBox="0 0 48 48">
+        <path class="icon-tint" d="M13 14V8h7v6m8 0V8h7v6"/>
+        <rect class="icon-tint" x="7" y="14" width="34" height="27" rx="4"/>
+        <path d="M7 20h34"/>
+        <path class="icon-spark" d="m27 23-10 10h7l-2 6 10-10h-7z"/>
+      </symbol>
+      <symbol id="grid-icon" viewBox="0 0 48 48">
+        <path class="icon-tint" d="M21 5h6v38h-6z M8 16h32v6H8z M12 29h24v6H12z"/>
+        <path d="M12 16v-5m24 5v-5M5 13q3 6 7 3m24 0q4 3 7-3m-29 16v-4m20 4v-4M7 27q3 6 7 3m20 0q4 3 7-3"/>
+      </symbol>
+      <symbol id="upper-icon" viewBox="0 0 48 48">
+        <rect class="icon-tint" x="13" y="4" width="22" height="40" rx="4"/>
+        <circle cx="19" cy="11" r="2"/><circle cx="29" cy="11" r="2"/>
+        <circle cx="24" cy="22" r="6"/><circle cx="24" cy="22" r="2"/>
+        <rect x="17" y="32" width="14" height="7" rx="1"/>
+      </symbol>
+      <symbol id="lower-icon" viewBox="0 0 48 48">
+        <rect class="icon-tint" x="5" y="9" width="38" height="31" rx="4"/>
+        <circle cx="14" cy="16" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="34" cy="16" r="2"/>
+        <rect x="16" y="21" width="16" height="15" rx="2"/>
+        <circle cx="24" cy="28.5" r="4"/>
+      </symbol>
+      <symbol id="socket-icon" viewBox="0 0 48 48">
+        <rect class="icon-tint" x="6" y="6" width="36" height="36" rx="6"/>
+        <circle cx="24" cy="24" r="13"/><path d="M24 16v5m-6 7v4m12-4v4"/>
+      </symbol>
+      <symbol id="home-icon" viewBox="0 0 48 48"><path d="m7 23 17-15 17 15M12 20v21h24V20M21 41V29h6v12"/></symbol>
+      <symbol id="check-icon" viewBox="0 0 48 48"><path d="M27 5 10 28h13l-2 15 17-23H25z"/></symbol>
+      <symbol id="photo-icon" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="28" rx="4"/><circle cx="30" cy="18" r="3"/><path d="m8 34 11-12 8 9 4-4 9 8"/></symbol>
+      <symbol id="settings-icon" viewBox="0 0 48 48"><path d="M12 7v14m0 8v12M24 7v5m0 8v21M36 7v22m0 8v4M7 22h10v6H7zm12-9h10v6H19zm12 17h10v6H31z"/></symbol>
+    </svg>
     <template id="config-template">
       <ol class="config-controls">
-        <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
-        <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#changeover-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#upper-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#lower-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
         <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#socket-icon"/></svg><span class="config-label"></span><strong dir="auto"></strong></li>
       </ol>
     </template>
