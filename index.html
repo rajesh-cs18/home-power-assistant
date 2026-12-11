@@ -59,10 +59,49 @@
       <h2 id="mode">Power source</h2>
       <p id="detail">Select the current conditions to see the result.</p>
       <dl id="settings" hidden>
-        <div><dt data-text="upper">Upper changeover</dt><dd id="upper" dir="auto"></dd></div>
-        <div><dt data-text="lower">Lower changeover</dt><dd id="lower" dir="auto"></dd></div>
-        <div><dt data-text="cord">UPS charging socket</dt><dd id="cord" dir="auto"></dd></div>
+        <div><dt><span aria-hidden="true" class="photo-key">1</span> <span data-text="upper">Upper changeover</span></dt><dd id="upper" dir="auto"></dd></div>
+        <div><dt><span aria-hidden="true" class="photo-key">2</span> <span data-text="lower">Lower changeover</span></dt><dd id="lower" dir="auto"></dd></div>
+        <div><dt><span aria-hidden="true" class="photo-key">3</span> <span data-text="cord">UPS charging socket</span></dt><dd id="cord" dir="auto"></dd></div>
       </dl>
+      <a class="photo-link" href="#setup" data-text="findControls">Find the controls in your setup photo</a>
+    </section>
+    <section id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title" data-text="setupTitle">Your power setup</h2>
+      <p data-text="setupHelp">Match the numbers in the results to the controls in this photo. Use the labels on your equipment when checking the settings.</p>
+      <figure>
+        <div class="setup-image">
+          <img src="./setup-photo.jpg" width="1600" height="900" alt="Photo of your power setup with three numbered markers" data-alt="setupAlt">
+          <svg viewBox="0 0 2450 1379" aria-hidden="true" focusable="false">
+            <g class="marker-line">
+              <path d="M1040 235 1173 287"/>
+              <path d="M1070 1055 916 1168"/>
+              <path d="M126 1047 300 1142"/>
+            </g>
+            <g class="marker-dot">
+              <circle cx="1173" cy="287" r="17"/>
+              <circle cx="916" cy="1168" r="17"/>
+              <circle cx="300" cy="1142" r="17"/>
+            </g>
+            <g class="marker-badge">
+              <circle cx="1040" cy="235" r="79"/>
+              <circle cx="1070" cy="1055" r="79"/>
+              <circle cx="126" cy="1047" r="79"/>
+            </g>
+            <g class="marker-number">
+              <text x="1040" y="237">1</text>
+              <text x="1070" y="1057">2</text>
+              <text x="126" y="1049">3</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          <ol class="photo-legend">
+            <li><strong data-text="upper">Upper changeover</strong><br><span data-text="upperLocation">Black knob between the green Inverex and white STS units.</span></li>
+            <li><strong data-text="lower">Lower changeover</strong><br><span data-text="lowerLocation">Black knob below the green Inverex, on the box marked LIGHT and UPS.</span></li>
+            <li><strong data-text="cord">UPS charging socket</strong><br><span data-text="cordLocation">Wall socket to the left of the lower changeover, with the black UPS plug in the photo.</span></li>
+          </ol>
+        </figcaption>
+      </figure>
     </section>
     <p class="note" data-text="safety">Before using these settings, have your electrician verify the switch labels, charging socket and safe switching sequence for your home.</p>
     <details>

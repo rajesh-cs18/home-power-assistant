@@ -7,6 +7,7 @@ const settings = document.querySelector('#settings');
 const languageSelect = document.querySelector('#language');
 const languageKey = 'home-power-assistant.language';
 const translatedElements = document.querySelectorAll('[data-text]');
+const translatedImages = document.querySelectorAll('img[data-alt]');
 
 let language = 'en';
 let offlineState = 'preparing';
@@ -39,6 +40,9 @@ function setLanguage(value) {
   document.title = copy.title;
   for (const element of translatedElements) {
     element.textContent = copy[element.dataset.text];
+  }
+  for (const image of translatedImages) {
+    image.alt = copy[image.dataset.alt];
   }
   updateOfflineStatus();
   updateResult();
