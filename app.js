@@ -4,6 +4,10 @@ import { languages } from './languages.js';
 const form = document.querySelector('#power');
 const offlineStatus = document.querySelector('#offline');
 const resultDiagram = document.querySelector('#result-diagram');
+const markerTip = document.querySelector('#marker-tip');
+const setupImage = document.querySelector('.setup-image');
+const photoControlStatus = document.querySelector('#active-photo-control');
+const photoMarkers = setupImage.querySelectorAll('.photo-marker');
 const languageSelect = document.querySelector('#language');
 const languageKey = 'home-power-assistant.language';
 const translatedElements = document.querySelectorAll('[data-text]');
@@ -14,17 +18,39 @@ const translatedImages = document.querySelectorAll('img[data-alt]');
 
 let language = 'en';
 let offlineState = 'preparing';
+let activePhotoControl;
 
 function positionLabel(position, copy) {
   // Match the physical labels on the changeovers and charging socket.
   return position === 'unchanged' ? copy.unchanged : position;
 }
 
-function buildDiagram(positions, copy) {
+function showPhotoControl(control) {
+  activePhotoControl = control;
+  for (const marker of photoMarkers) {
+    marker.classList.toggle('is-highlighted', marker.dataset.control === control);
+  }
+  photoControlStatus.hidden = false;
+  photoControlStatus.textContent = languages[language][control];
+  setupImage.focus({ preventScroll: true });
+  setupImage.scrollIntoView({ block: 'center' });
+}
+
+function buildDiagram(positions, copy, interactive = false) {
   const diagram = configTemplate.content.querySelector('.config-controls').cloneNode(true);
   diagram.querySelectorAll('li').forEach((control, index) => {
-    control.querySelector('.config-label').textContent = copy[controls[index]];
+    const controlName = controls[index];
+    control.querySelector('.config-label').textContent = copy[controlName];
     control.querySelector('strong').textContent = positionLabel(positions[index], copy);
+    if (interactive) {
+      const numberButton = document.createElement('button');
+      numberButton.type = 'button';
+      numberButton.className = 'control-number';
+      numberButton.textContent = index + 1;
+      numberButton.setAttribute('aria-label', `${index + 1}. ${copy.findOnPhoto} ${copy[controlName]}`);
+      numberButton.addEventListener('click', () => showPhotoControl(controlName));
+      control.prepend(numberButton);
+    }
   });
   return diagram;
 }
@@ -47,8 +73,11 @@ function updateResult() {
   document.querySelector('#mode').textContent = copy[mode];
   document.querySelector('#detail').textContent = copy[mode + 'Detail'];
   resultDiagram.hidden = !positions;
+  markerTip.hidden = !positions;
   if (positions) {
-    resultDiagram.replaceChildren(buildDiagram(positions, copy));
+    const diagram = buildDiagram(positions, copy, true);
+    diagram.classList.add('is-interactive');
+    resultDiagram.replaceChildren(diagram);
   } else {
     resultDiagram.replaceChildren();
   }
@@ -70,6 +99,9 @@ function setLanguage(value) {
   }
   for (const image of translatedImages) {
     image.alt = copy[image.dataset.alt];
+  }
+  if (activePhotoControl) {
+    photoControlStatus.textContent = copy[activePhotoControl];
   }
   updateOfflineStatus();
   updateDiagrams(copy);

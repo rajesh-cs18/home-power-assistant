@@ -58,35 +58,35 @@
     <section id="result" aria-live="polite" aria-atomic="true">
       <h2 id="mode">Power source</h2>
       <p id="detail">Select the current conditions to see the result.</p>
+      <p id="marker-tip" data-text="markerTip" hidden>Tap a number to find that control in the photo.</p>
       <div id="result-diagram" hidden></div>
       <a class="photo-link" href="#setup" data-text="findControls">Find the controls in your setup photo</a>
     </section>
     <section id="setup" aria-labelledby="setup-title">
       <h2 id="setup-title" data-text="setupTitle">Your power setup</h2>
       <p data-text="setupHelp">Match the numbers in the results to the controls in this photo. Use the labels on your equipment when checking the settings.</p>
+      <p id="active-photo-control" class="active-photo-control" hidden></p>
       <figure>
-        <div class="setup-image">
+        <div class="setup-image" tabindex="-1" aria-describedby="active-photo-control">
           <img src="./setup-photo.jpg" width="1600" height="900" alt="Photo of your power setup with three numbered markers" data-alt="setupAlt">
           <svg viewBox="0 0 2450 1379" aria-hidden="true" focusable="false">
-            <g class="marker-line">
-              <path d="M1040 235 1173 287"/>
-              <path d="M1070 1055 916 1168"/>
-              <path d="M126 1047 300 1142"/>
+            <g class="photo-marker" data-control="upper">
+              <path class="marker-line" d="M1040 235 1173 287"/>
+              <circle class="marker-dot" cx="1173" cy="287" r="17"/>
+              <circle class="marker-badge" cx="1040" cy="235" r="79"/>
+              <text class="marker-number" x="1040" y="237">1</text>
             </g>
-            <g class="marker-dot">
-              <circle cx="1173" cy="287" r="17"/>
-              <circle cx="916" cy="1168" r="17"/>
-              <circle cx="300" cy="1142" r="17"/>
+            <g class="photo-marker" data-control="lower">
+              <path class="marker-line" d="M1070 1055 916 1168"/>
+              <circle class="marker-dot" cx="916" cy="1168" r="17"/>
+              <circle class="marker-badge" cx="1070" cy="1055" r="79"/>
+              <text class="marker-number" x="1070" y="1057">2</text>
             </g>
-            <g class="marker-badge">
-              <circle cx="1040" cy="235" r="79"/>
-              <circle cx="1070" cy="1055" r="79"/>
-              <circle cx="126" cy="1047" r="79"/>
-            </g>
-            <g class="marker-number">
-              <text x="1040" y="237">1</text>
-              <text x="1070" y="1057">2</text>
-              <text x="126" y="1049">3</text>
+            <g class="photo-marker" data-control="cord">
+              <path class="marker-line" d="M126 1047 300 1142"/>
+              <circle class="marker-dot" cx="300" cy="1142" r="17"/>
+              <circle class="marker-badge" cx="126" cy="1047" r="79"/>
+              <text class="marker-number" x="126" y="1049">3</text>
             </g>
           </svg>
         </div>

@@ -61,3 +61,13 @@ section { border-left: 1px solid #ccdcd2; border-inline-start: .32rem solid #176
 .config-controls strong { display: block; }
 
 #result-diagram .config-controls li { background: #f3f8f5; }
+
+.config-controls.is-interactive li::marker { content: ""; }
+.control-number { min-width: 44px; min-height: 44px; margin: 0 auto .35rem; padding: 0; border-radius: 50%; background: #12392f; color: #fff; }
+.control-number:hover { background: #176247; }
+.active-photo-control { color: #754306; font-weight: 750; }
+.photo-marker.is-highlighted .marker-line { stroke: #ffc34f; stroke-width: 24; }
+.photo-marker.is-highlighted .marker-badge,
+.photo-marker.is-highlighted .marker-dot { fill: #ffc34f; stroke: #382400; }
+.photo-marker.is-highlighted .marker-dot { stroke-width: 8; r: 27px; }
+.photo-marker.is-highlighted .marker-number { fill: #382400; }
