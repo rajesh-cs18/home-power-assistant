@@ -1,20 +1,65 @@
 import { choosePower } from './decision.js';
+import { languages } from './languages.js';
 
 const form = document.querySelector('#power');
 const offlineStatus = document.querySelector('#offline');
 const settings = document.querySelector('#settings');
+const languageSelect = document.querySelector('#language');
+const languageKey = 'home-power-assistant.language';
+const translatedElements = document.querySelectorAll('[data-text]');
+
+let language = 'en';
+let offlineState = 'preparing';
 
 function updateResult() {
-  const [mode, detail, positions] = choosePower(Object.fromEntries(new FormData(form)));
-  document.querySelector('#mode').textContent = mode;
-  document.querySelector('#detail').textContent = detail;
+  const [mode, positions] = choosePower(Object.fromEntries(new FormData(form)));
+  const copy = languages[language];
+  document.querySelector('#mode').textContent = copy[mode];
+  document.querySelector('#detail').textContent = copy[mode + 'Detail'];
   settings.hidden = !positions;
   if (positions) {
     ['upper', 'lower', 'cord'].forEach((id, index) => {
-      document.getElementById(id).textContent = positions[index];
+      const position = positions[index];
+      // Match the physical labels on the changeovers and charging socket.
+      document.getElementById(id).textContent = position === 'unchanged' ? copy.unchanged : position;
     });
   }
 }
+
+function updateOfflineStatus() {
+  offlineStatus.textContent = languages[language][offlineState];
+}
+
+function setLanguage(value) {
+  language = Object.hasOwn(languages, value) ? value : 'en';
+  const copy = languages[language];
+  languageSelect.value = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
+  document.title = copy.title;
+  for (const element of translatedElements) {
+    element.textContent = copy[element.dataset.text];
+  }
+  updateOfflineStatus();
+  updateResult();
+}
+
+let savedLanguage;
+try {
+  savedLanguage = localStorage.getItem(languageKey);
+} catch {
+  // Language changes still work when storage is unavailable.
+}
+setLanguage(savedLanguage);
+
+languageSelect.addEventListener('change', () => {
+  setLanguage(languageSelect.value);
+  try {
+    localStorage.setItem(languageKey, language);
+  } catch {
+    // Keep the language for the current session.
+  }
+});
 
 form.addEventListener('change', updateResult);
 form.addEventListener('reset', () => setTimeout(updateResult, 0));
@@ -25,10 +70,11 @@ async function prepareOffline() {
   try {
     await navigator.serviceWorker.register('./sw.js');
     await navigator.serviceWorker.ready;
-    offlineStatus.textContent = 'Ready for offline use';
+    offlineState = 'ready';
   } catch {
-    offlineStatus.textContent = 'Offline setup unavailable. Reopen online to retry.';
+    offlineState = 'failed';
   }
+  updateOfflineStatus();
 }
 
 prepareOffline();

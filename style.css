@@ -31,3 +31,12 @@ dl div { display: flex; justify-content: space-between; align-items: baseline; g
 dd { margin: 0; font-weight: 800; text-align: right; }
 .note { margin: .8rem .1rem; }
 summary { font-weight: 700; cursor: pointer; }
+
+.header-tools { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.language-control { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.language-control label { display: inline; min-height: auto; padding: 0; border: 0; }
+.language-control select { font: inherit; color: #18332b; background: #fff; border: 1px solid #a0b8ac; border-radius: .5rem; min-height: 44px; padding: .4rem; }
+[dir="rtl"] { line-height: 1.7; }
+[dir="rtl"] h1 { line-height: 1.35; }
+section { border-left: 1px solid #ccdcd2; border-inline-start: .32rem solid #176247; }
+dd { text-align: end; }

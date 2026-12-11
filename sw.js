@@ -1,13 +1,17 @@
 const cachePrefix = `home-power-assistant:${self.registration.scope}:`;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const home = new URL('./', self.registration.scope).href;
 const assets = [
   './', './index.html', './style.css', './app.js', './decision.js',
-  './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './languages.js', './manifest.webmanifest', './icon-192.png', './icon-512.png',
 ].map(path => new URL(path, home).href);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(assets.map(url => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
