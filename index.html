@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12392f">
+  <title>Home Power Assistant</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="./icon-192.png" width="48" height="48" alt="">
+      <p id="offline" role="status">Preparing offline access…</p>
+      <h1>Home Power Assistant</h1>
+      <p>Check which power source your home can use right now.</p>
+    </header>
+    <form id="power">
+      <fieldset><legend>Can STS PV power the house?</legend>
+        <p>Check whether STS PV is supplying enough power for the current load.</p>
+        <div class="choices">
+          <label><input type="radio" name="solar" value="yes" required> Yes</label>
+          <label><input type="radio" name="solar" value="no"> No</label>
+          <label><input type="radio" name="solar" value="unknown"> Unsure</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Can the UPS battery supply power?</legend>
+        <p>Choose No if the battery is depleted or the UPS has shut down.</p>
+        <div class="choices">
+          <label><input type="radio" name="battery" value="yes" required> Yes</label>
+          <label><input type="radio" name="battery" value="no"> No</label>
+          <label><input type="radio" name="battery" value="unknown"> Unsure</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Is WAPDA electricity available?</legend>
+        <div class="choices">
+          <label><input type="radio" name="grid" value="yes" required> Yes</label>
+          <label><input type="radio" name="grid" value="no"> No</label>
+          <label><input type="radio" name="grid" value="unknown"> Unsure</label>
+        </div>
+      </fieldset>
+      <button type="reset">Clear answers</button>
+    </form>
+    <section id="result" aria-live="polite" aria-atomic="true">
+      <h2 id="mode">Power source</h2>
+      <p id="detail">Select the current conditions to see the result.</p>
+      <dl id="settings" hidden>
+        <div><dt>Upper changeover</dt><dd id="upper"></dd></div>
+        <div><dt>Lower changeover</dt><dd id="lower"></dd></div>
+        <div><dt>UPS charging socket</dt><dd id="cord"></dd></div>
+      </dl>
+    </section>
+    <p class="note">Before using these settings, have your electrician verify the switch labels, charging socket and safe switching sequence for your home.</p>
+    <details>
+      <summary>Install on a phone</summary>
+      <p><strong>Android:</strong> In Chrome, open the menu and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+      <p><strong>iPhone:</strong> In Safari, use <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Enable <strong>Open as Web App</strong> if offered.</p>
+      <p>Open the home screen app once while online. Wait for <strong>Ready for offline use</strong>, then reopen it in airplane mode to check it works.</p>
+    </details>
+  </main>
+</body>
+</html>
